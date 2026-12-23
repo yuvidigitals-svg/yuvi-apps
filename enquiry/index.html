@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ENQUIRY">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#2a0812">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>ENQUIRY · FRAMES BY YUVI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #2a0812;
+      color: #fff7f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .splash {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      background: #2a0812;
+      z-index: 10;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash img {
+      width: 88px; height: 88px; border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    .label {
+      font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #e6c98a; font-weight: 700;
+    }
+    .spinner {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2.5px solid rgba(255,255,255,0.14);
+      border-top-color: #e6c98a;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    iframe {
+      position: fixed; inset: 0;
+      width: 100%; height: 100dvh;
+      border: 0; display: block;
+      background: #2a0812;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" class="splash">
+    <img src="icon-180.png" alt="ENQUIRY">
+    <div class="label">FRAMES BY YUVI · ENQUIRY</div>
+    <div class="spinner" aria-label="Loading"></div>
+  </div>
+  <iframe
+    id="app"
+    src="https://script.google.com/macros/s/AKfycbylA9-1Gxa1vue0LS6wcw8yPh2lmI-_I7dj4T1GDWDDIGeSOcpINxaL609oY1LbARfmsQ/exec"
+    allow="clipboard-read; clipboard-write"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+  <script>
+    (function () {
+      var f = document.getElementById('app');
+      var s = document.getElementById('splash');
+      var done = false;
+      function hide() { if (!done) { done = true; s.classList.add('hide'); } }
+      f.addEventListener('load', function () { setTimeout(hide, 120); });
+      setTimeout(hide, 5000);
+    })();
+  </script>
+</body>
+</html>
