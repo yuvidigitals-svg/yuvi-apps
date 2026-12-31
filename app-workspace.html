@@ -295,7 +295,7 @@
       function renderAll() {
         const all = DATA.projects || [];
         const bkpPend = all.filter((p) => p.backup_status !== 'Backup Verified').length;
-        const finished = all.filter((p) => Number(p.total_tasks || 9) > 0 && Number(p.done_tasks || 0) >= Number(p.total_tasks || 9)).length;
+        const finished = all.filter((p) => Number(p.total_tasks || 10) > 0 && Number(p.done_tasks || 0) >= Number(p.total_tasks || 10)).length;
         $('stTotal').textContent = all.length;
         $('stBkp').textContent = bkpPend;
         $('stDone').textContent = finished;
